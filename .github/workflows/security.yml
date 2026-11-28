@@ -65,4 +65,4 @@ jobs:
       - name: Run custom authz tests
         run: |
           pip install -r requirements.txt
-          pytest
+          python -m pytest
