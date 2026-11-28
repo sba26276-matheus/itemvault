@@ -7,7 +7,7 @@ on:
     branches: [ main ]
 
 jobs:
-  security:
+  trufflehog:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -20,10 +20,26 @@ jobs:
         with:
           path: ./
 
+  semgrep:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
       - name: Semgrep SAST Scan
         uses: returntocorp/semgrep-action@v1
         with:
           config: p/python
+
+  trivy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: Trivy Dependency Scan
         uses: aquasecurity/trivy-action@v0.36.0
@@ -32,3 +48,21 @@ jobs:
           scan-ref: .
           format: table
           severity: CRITICAL,HIGH
+
+  custom-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run custom authz tests
+        run: |
+          pip install -r requirements.txt
+          pytest
