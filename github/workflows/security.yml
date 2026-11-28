@@ -1,4 +1,4 @@
-name: Security Scan #Security Scan workflow to check for vulnerabilities
+name: Security Scan
 
 on:
   push:
@@ -19,8 +19,6 @@ jobs:
         uses: trufflesecurity/trufflehog@main
         with:
           path: ./
-          base: ${{ github.event.repository.default_branch }}
-          head: ${{ github.sha }}
 
       - name: Semgrep SAST Scan
         uses: returntocorp/semgrep-action@v1
