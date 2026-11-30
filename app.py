@@ -4,7 +4,7 @@ from flask import Flask, request, jsonify
 app = Flask(__name__)
 
 # Hardcoded secrets (CWE-798)
-app.config["SECRET_KEY"] = "dev-secret-key-change-me-12345" # Used by flask for sessions and sign cookies
+app.config["SECRET_KEY"] = "itemvault-secret-key" # Used by flask for sessions and sign cookies
 
 
 def init_db(): # function to intialise SQLite database and inserting items and users
